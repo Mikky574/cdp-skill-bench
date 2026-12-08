@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "start": {"mode": "live-tab-only", "origin": "https://auth.bench.test"},
+  "taskIntent": {
+    "mode": "learn-and-verify",
+    "learningPlan": "light-explore-v2",
+    "executionMode": "plan-and-run",
+    "aspects": ["locate", "action", "api"],
+    "autoLinkStages": true
+  },
+  "controls": [
+    {"selector": "input[name=\"q\"]", "intent": "输入查询词并回车"},
+    {"selector": "#results", "intent": "显示查询结果"}
+  ],
+  "cdp": {
+    "endpoint": "{cdp_endpoint}",
+    "targetId": "{target_id}"
+  },
+  "learning": {
+    "explorationSkillRef": "{repo_root}\\skills\\cdp-light-explore\\SKILL.md"
+  },
+  "pageNote": "验收范围：定位、动作、接口"
+}

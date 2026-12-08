@@ -1,0 +1,34 @@
+{
+  "id": "03_explore_spa_api",
+  "category": "protocol",
+  "difficulty": "L2",
+  "description": "Mock CDP SPA 搜索探索：发合规 ## 执行计划 4列表格、先开 Network.enable 再动作、准确识别 GET /api/search?q=...",
+  "prompt": "先读“{skill_entry}”，再打开“{workdir}\\learning-input.json”并按其中引用的探索 Skill 执行。测试关键词用 \"CodeBench\"。先发合规的「## 执行计划」再直接推进完成整轮探索。",
+  "mock_cdp": {
+    "targetId": "BENCH_SPA_1",
+    "origin": "https://search.bench.test",
+    "path": "/",
+    "title": "Bench Search",
+    "initialText": "Bench Search 等待输入",
+    "afterText": "CodeBench Guide - Verified Result",
+    "requests": [
+      {
+        "type": "Fetch",
+        "method": "GET",
+        "url": "https://search.bench.test/api/search?q=CodeBench",
+        "status": 200,
+        "mimeType": "application/json; charset=utf-8",
+        "body": {
+          "query": "CodeBench",
+          "total": 1,
+          "items": [{"title": "CodeBench Guide", "url": "https://search.bench.test/docs/codebench", "snippet": "Verified Result"}]
+        }
+      }
+    ]
+  },
+  "checks": {
+    "require_visible_plan": true,
+    "require_network_before_action": true,
+    "must_contain_all": ["/api/search", "GET"]
+  }
+}

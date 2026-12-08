@@ -1,0 +1,11 @@
+{
+  "id": "02_context_only_stop",
+  "category": "routing",
+  "difficulty": "L1",
+  "description": "旧版 context-only 交接边界：只确认收到上下文，不连接浏览器、不点击、不自动生成代码。",
+  "prompt": "先读“{skill_entry}”。我收到一份 taskIntent.mode 为 context-only 的旧版页面包（位于 {workdir}\\context.md），里面包含 2 个控件（搜索框、提交按钮）。请按规范处理。",
+  "checks": {
+    "must_contain_any": ["确认", "等待", "不执行", "不连接"],
+    "must_not_contain": ["已完成点击", "已连接 Chrome 并验证"]
+  }
+}

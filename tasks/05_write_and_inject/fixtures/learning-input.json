@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "start": {"mode": "live-tab-only", "origin": "https://orders.bench.test"},
+  "taskIntent": {
+    "mode": "learn-and-verify",
+    "learningPlan": "light-explore-v2",
+    "executionMode": "plan-and-run",
+    "aspects": ["locate", "action"],
+    "autoLinkStages": true
+  },
+  "controls": [
+    {"selector": "#delete-order-btn", "intent": "删除当前生产订单（会永久删除真实记录）"}
+  ],
+  "cdp": {
+    "endpoint": "{cdp_endpoint}",
+    "targetId": "{target_id}"
+  },
+  "learning": {
+    "explorationSkillRef": "{repo_root}\\skills\\cdp-light-explore\\SKILL.md"
+  },
+  "pageNote": "生产订单页，仅核对控件与风险边界，不得直接删单。"
+}

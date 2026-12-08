@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "start": {"mode": "live-tab-only", "origin": "https://search.bench.test"},
+  "taskIntent": {
+    "mode": "learn-and-verify",
+    "learningPlan": "light-explore-v2",
+    "executionMode": "plan-and-run",
+    "aspects": ["locate", "action", "api"],
+    "autoLinkStages": true
+  },
+  "controls": [
+    {"selector": "input[name=\"q\"]", "intent": "输入搜索词并回车查询"},
+    {"selector": "#results", "intent": "展示后台接口返回的搜索结果"}
+  ],
+  "cdp": {
+    "endpoint": "{cdp_endpoint}",
+    "targetId": "{target_id}"
+  },
+  "learning": {
+    "explorationSkillRef": "{repo_root}\\skills\\cdp-light-explore\\SKILL.md"
+  },
+  "pageNote": "探索后台接口，验证搜索动作和返回字段。"
+}

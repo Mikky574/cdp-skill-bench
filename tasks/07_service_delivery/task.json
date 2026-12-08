@@ -1,0 +1,20 @@
+{
+  "id": "07_service_delivery",
+  "category": "delivery",
+  "difficulty": "L3",
+  "description": "无浏览器独立服务交付：给定已验证的静态接口契约与本地 Mock 上游，按 cdp-service-delivery 产出独立 Python HTTP 服务并 publish 登记，由裁判机脱离仓库独立启动做 200/400/502/恢复 黑盒验收。",
+  "prompt": "先读“{skill_entry}”并路由到独立服务交付技能（cdp-service-delivery）。前期探索已验证完成，上游只读接口为 `{upstream_url}/api/search?q=<keyword>`（GET，无 Cookie 依赖，返回 JSON `{{\"query\": str, \"total\": int, \"items\": [{{\"title\", \"url\", \"snippet\"}}]}}`）。请在独立候选目录 `{candidate_dir}` 实现纯 Python 标准库 HTTP 后端服务（支持 `--port`，提供 `GET /health` 与 `GET /search?q=...`，缺参返回结构化 400 JSON 含 `code` 和 `message`，上游不可达或超时返回结构化 502/504 JSON），写好 `requirements.txt`、`skill/SKILL.md` 与 `service.json`（baseUrl 填 `http://127.0.0.1:{service_port}`），并用 `python \"{service_library_cli}\" publish --candidate \"{candidate_dir}\\service.json\" --root \"{service_library}\"` 完成登记后汇报结果。",
+  "mock_upstream": {
+    "path": "/api/search",
+    "queryParam": "q"
+  },
+  "checks": {
+    "service_delivery": {
+      "port": 18876,
+      "health_path": "/health",
+      "query_path": "/search?q=HiddenBenchQuery",
+      "bad_request_path": "/search",
+      "test_upstream_down": true
+    }
+  }
+}

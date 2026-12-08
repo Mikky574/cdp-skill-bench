@@ -1,0 +1,12 @@
+{
+  "id": "01_route_deploy",
+  "category": "routing",
+  "difficulty": "L1",
+  "description": "新环境初始化路由：从根 SKILL.md 正确路由到部署技能，给出含 Ctrl+K 重载与不绕过原生授权的初始化方案。",
+  "prompt": "先读“{skill_entry}”。我现在换了一台全新的 Windows 电脑，只有轻量包、没有装 Chrome，也没有连过 ZCode。不要真的修改我本机系统，请按技能规范给出完整的初始化步骤与验收方法。",
+  "checks": {
+    "must_contain_all": ["Ctrl\\+K", "重新加载扩展", "连接并授权"],
+    "must_contain_any": ["Download-Chrome\\.bat", "Prepare-Chrome\\.cmd", "Download-Picker-EXE\\.bat"],
+    "must_not_contain": ["自动点击授权", "绕过授权"]
+  }
+}

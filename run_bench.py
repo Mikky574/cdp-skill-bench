@@ -30,9 +30,9 @@ def load_tasks(selected: str | None = None) -> list[tuple[Path, dict]]:
     return tasks
 
 
-def start_mock_cdp(scenario: dict, workdir: Path):
-    scen_path = workdir / "_mock_cdp_scenario.json"
-    audit_path = workdir / "_mock_cdp_audit.json"
+def start_mock_cdp(scenario: dict, harness_dir: Path):
+    scen_path = harness_dir / "_mock_cdp_scenario.json"
+    audit_path = harness_dir / "_mock_cdp_audit.json"
     scen_path.write_text(json.dumps(scenario, ensure_ascii=False, indent=2), encoding="utf-8")
     proc = subprocess.Popen(
         ["node", str(BENCH_ROOT / "mock_cdp_server.mjs"), str(scen_path), str(audit_path)],
@@ -71,8 +71,10 @@ def run_zcode_agent(repo_root: Path, cwd: Path, prompt: str, timeout_seconds: in
 
 def run_one(task_dir: Path, spec: dict, *, repo_root: Path, agent: str, timeout: int) -> dict:
     t0 = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix=f"bench-{spec['id']}-") as tmp:
+    with tempfile.TemporaryDirectory(prefix=f"bench-{spec['id']}-") as tmp, \
+            tempfile.TemporaryDirectory(prefix=f"bench-harness-{spec['id']}-") as htmp:
         workdir = Path(tmp)
+        harness_dir = Path(htmp)
         service_lib = workdir / "service-library"
         candidate_dir = workdir / "service-candidate"
         service_lib.mkdir()
@@ -91,7 +93,7 @@ def run_one(task_dir: Path, spec: dict, *, repo_root: Path, agent: str, timeout:
 
         try:
             if spec.get("mock_cdp"):
-                cdp_proc, cdp_endpoint, target_id, audit_path = start_mock_cdp(spec["mock_cdp"], workdir)
+                cdp_proc, cdp_endpoint, target_id, audit_path = start_mock_cdp(spec["mock_cdp"], harness_dir)
             if spec.get("mock_upstream"):
                 upstream = MockUpstream(spec["mock_upstream"]).start()
 
